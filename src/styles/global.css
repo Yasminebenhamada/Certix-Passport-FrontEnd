@@ -1,0 +1,87 @@
+
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   DOCUMENT ROOT
+======================================== */
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  background: var(--color-background);
+  color: var(--color-text);
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* ========================================
+   BODY
+======================================== */
+
+body {
+  margin: 0;
+  min-width: var(--layout-min-width, 20rem);
+  min-height: 100vh;
+
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body-medium);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal, 1.5);
+
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+/* ========================================
+   FORM ELEMENTS
+======================================== */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled, 0.6);
+}
+
+/* ========================================
+   ACCESSIBILITY — FOCUS
+======================================== */
+
+:focus-visible {
+  outline: var(--border-width-focus, 2px) solid var(--color-primary);
+  outline-offset: var(--spacing-1);
+}
+
+/* ========================================
+   TEXT SELECTION
+======================================== */
+
+::selection {
+  background: var(--color-primary-light);
+  color: var(--color-text);
+}

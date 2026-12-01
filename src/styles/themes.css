@@ -1,0 +1,253 @@
+
+/* =========================================================
+   THEME SYSTEM
+   Professional, comfortable light and dark themes
+   Palettes: indigo, blue, emerald, violet, rose, orange
+   ========================================================= */
+
+/* =========================================================
+   LIGHT THEME — SOFT NEUTRAL
+   ========================================================= */
+
+:root,
+:root[data-theme="light"],
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Primary */
+  --color-primary: #5558B8;
+  --color-on-primary: #FFFFFF;
+  --color-primary-light: #E8E9F7;
+  --color-primary-subtle: #F1F2FA;
+
+  /* Backgrounds */
+  --color-background: #F4F5F7;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #F8F9FB;
+  --color-surface-hover: #EEF0F4;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-reverse: #252B38;
+
+  /* Text */
+  --color-text: #252B38;
+  --color-text-secondary: #515B6B;
+  --color-text-muted: #737E8F;
+  --color-text-inverse: #FFFFFF;
+
+  /* Borders */
+  --color-border: #E3E6EC;
+  --color-border-strong: #C9CFD9;
+
+  /* Success */
+  --color-success: #287653;
+  --color-success-background: #E7F3EB;
+  --color-success-subtle: #F3F9F5;
+
+  /* Warning */
+  --color-warning: #94651D;
+  --color-warning-background: #F8F0DE;
+  --color-warning-subtle: #FCF8EF;
+
+  /* Danger */
+  --color-danger: #BD4545;
+  --color-danger-background: #F8EAEA;
+  --color-danger-subtle: #FDF5F5;
+  --color-error-background: #F8EAEA;
+
+  /* Info */
+  --color-info: #356C91;
+  --color-info-background: #E8F1F7;
+  --color-info-subtle: #F4F8FB;
+
+  /* Effects */
+  --color-skeleton: #E5E8ED;
+  --color-overlay: rgb(25 32 45 / 35%);
+
+
+  --color-login-panel: #E6E8EF;
+  --color-login-panel-text: #252B38;
+  --color-login-panel-muted: #596273;
+  --color-login-panel-accent: #5558C9;
+  --color-login-panel-border: rgb(37 43 56 / 16%);
+  --color-login-panel-glow: rgb(99 102 241 / 12%);
+}
+
+/* =========================================================
+   DARK THEME — MODERN SLATE
+   ========================================================= */
+
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Primary */
+  --color-primary: #7BA7F7;
+  --color-on-primary: #101D32;
+  --color-primary-light: #30486B;
+  --color-primary-subtle: #263A56;
+
+  /* Backgrounds */
+  --color-background: #18191A;
+  --color-surface: #242526;
+  --color-surface-secondary: #2D2F30;
+  --color-surface-hover: #383A3B;
+  --color-surface-elevated: #303234;
+  --color-surface-reverse: #F5F6F7;
+
+  /* Text */
+  --color-text: #F5F6F7;
+  --color-text-secondary: #D0D3D7;
+  --color-text-muted: #A3A8AE;
+  --color-text-inverse: #18191A;
+
+  /* Borders */
+  --color-border: #3A3B3C;
+  --color-border-strong: #55585B;
+
+  /* Success */
+  --color-success: #65C98A;
+  --color-success-background: #203D2D;
+  --color-success-subtle: #1D3427;
+
+  /* Warning */
+  --color-warning: #E9C46A;
+  --color-warning-background: #41371F;
+  --color-warning-subtle: #352F20;
+
+  /* Danger */
+  --color-danger: #F28B82;
+  --color-danger-background: #442B2B;
+  --color-danger-subtle: #372525;
+  --color-error-background: #442B2B;
+
+  /* Info */
+  --color-info: #8AB4F8;
+  --color-info-background: #24364C;
+  --color-info-subtle: #202F41;
+
+  /* Effects */
+  --color-skeleton: #454749;
+  --color-overlay: rgb(0 0 0 / 55%);
+
+  --color-login-panel: #202431;
+  --color-login-panel-text: #F5F6F7;
+  --color-login-panel-muted: #C0C5D0;
+  --color-login-panel-accent: #B8C0FF;
+  --color-login-panel-border: rgb(255 255 255 / 16%);
+  --color-login-panel-glow: rgb(123 167 247 / 14%);
+}
+
+/* =========================================================
+   DYNAMIC PRIMARY SHADES
+   Automatically adapt to the selected palette
+   ========================================================= */
+
+:root[data-palette],
+:root[data-theme][data-palette] {
+  --color-primary-light: color-mix(
+    in srgb,
+    var(--color-primary) 16%,
+    var(--color-surface)
+  );
+
+  --color-primary-subtle: color-mix(
+    in srgb,
+    var(--color-primary) 9%,
+    var(--color-surface)
+  );
+}
+
+/* =========================================================
+   LIGHT PALETTES
+   ========================================================= */
+
+/* Indigo */
+:root[data-theme="light"][data-palette="indigo"],
+:root:not([data-theme])[data-palette="indigo"] {
+  --color-primary: #5558B8;
+  --color-on-primary: #FFFFFF;
+}
+
+/* Blue */
+:root[data-theme="light"][data-palette="blue"],
+:root:not([data-theme])[data-palette="blue"] {
+  --color-primary: #3267C8;
+  --color-on-primary: #FFFFFF;
+}
+
+/* Emerald */
+:root[data-theme="light"][data-palette="emerald"],
+:root:not([data-theme])[data-palette="emerald"] {
+  --color-primary: #287D61;
+  --color-on-primary: #FFFFFF;
+}
+
+/* Violet */
+:root[data-theme="light"][data-palette="violet"],
+:root:not([data-theme])[data-palette="violet"] {
+  --color-primary: #7652B8;
+  --color-on-primary: #FFFFFF;
+}
+
+/* Rose */
+:root[data-theme="light"][data-palette="rose"],
+:root:not([data-theme])[data-palette="rose"] {
+  --color-primary: #C74768;
+  --color-on-primary: #FFFFFF;
+}
+
+/* Orange */
+:root[data-theme="light"][data-palette="orange"],
+:root:not([data-theme])[data-palette="orange"] {
+  --color-primary: #B9662C;
+  --color-on-primary: #FFFFFF;
+}
+
+/* =========================================================
+   DARK PALETTES
+   ========================================================= */
+
+/* Indigo */
+:root[data-theme="dark"][data-palette="indigo"] {
+  --color-primary: #A5A9E8;
+  --color-on-primary: #20213A;
+}
+
+/* Blue */
+:root[data-theme="dark"][data-palette="blue"] {
+  --color-primary: #7BA7F7;
+  --color-on-primary: #101D32;
+}
+
+/* Emerald */
+:root[data-theme="dark"][data-palette="emerald"] {
+  --color-primary: #65C99A;
+  --color-on-primary: #163428;
+}
+
+/* Violet */
+:root[data-theme="dark"][data-palette="violet"] {
+  --color-primary: #B8A5DF;
+  --color-on-primary: #2E2540;
+}
+
+/* Rose */
+:root[data-theme="dark"][data-palette="rose"] {
+  --color-primary: #DFA0AE;
+  --color-on-primary: #3A252D;
+}
+
+/* Orange */
+:root[data-theme="dark"][data-palette="orange"] {
+  --color-primary: #DDB18A;
+  --color-on-primary: #392B20;
+}
+
+/* =========================================================
+   ANIMATION TOKENS
+   ========================================================= */
+
+:root {
+  --duration-skeleton: 1400ms;
+  --opacity-skeleton-pulse: 0.65;
+}

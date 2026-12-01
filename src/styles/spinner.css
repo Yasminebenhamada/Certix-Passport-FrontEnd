@@ -1,0 +1,76 @@
+
+/* ========================================
+   SPINNER
+======================================== */
+
+.spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  vertical-align: middle;
+}
+
+/* ========================================
+   SPINNER CIRCLE
+======================================== */
+
+.spinner__circle {
+  display: inline-block;
+  flex: 0 0 auto;
+
+  width: var(--spacing-10);
+  height: var(--spacing-10);
+
+  border: var(--border-width-thick, 3px) solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: var(--radius-full);
+
+  animation: spinner-rotate var(--duration-slow, 700ms) linear infinite;
+}
+
+/* ========================================
+   SIZES
+======================================== */
+
+.spinner--small .spinner__circle {
+  width: var(--spacing-7, 0.875rem);
+  height: var(--spacing-7, 0.875rem);
+  border-width: var(--border-width-thin, 2px);
+}
+
+.spinner--large .spinner__circle {
+  width: var(--spacing-16);
+  height: var(--spacing-16);
+  border-width: var(--border-width-thick, 3px);
+}
+
+/* ========================================
+   LABEL
+======================================== */
+
+.spinner__label {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body-large);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+/* ========================================
+   ANIMATION
+======================================== */
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner__circle {
+    animation-duration: var(--duration-slower, 1800ms);
+  }
+}

@@ -1,0 +1,360 @@
+.experience-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  width: 100%;
+  min-width: 0;
+}
+
+/* Page header */
+.experience-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+}
+
+.experience-page-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  min-width: 0;
+}
+
+/* Records section */
+.experience-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-5);
+}
+
+.experience-section-header > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  min-width: 0;
+}
+
+/* Search and filters */
+.experience-filters {
+  display: grid;
+  grid-template-columns:
+    minmax(220px, 1.4fr)
+    minmax(150px, 0.9fr)
+    minmax(150px, 0.9fr);
+  gap: var(--spacing-3);
+  margin-bottom: var(--spacing-4);
+  align-items: end;
+}
+
+.experience-search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  min-width: 0;
+}
+
+.experience-search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  width: 100%;
+  min-width: 0;
+}
+
+.experience-search-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.experience-search-input > svg {
+  position: absolute;
+  left: var(--spacing-3);
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.experience-search-input .ui-input-wrapper {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.experience-search-input .ui-input {
+  width: 100%;
+  padding-left: var(--spacing-8);
+  box-sizing: border-box;
+}
+/* Design-system Select */
+.experience-filters .ui-select-field {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Status filters */
+.experience-status-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-5);
+}
+
+.experience-status-filter,
+.experience-clear-filters {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  min-height: 30px;
+  padding: 0 var(--spacing-3);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body-small);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.experience-status-filter span {
+  color: inherit;
+  opacity: 0.75;
+  font-size: var(--font-size-caption);
+}
+
+.experience-status-filter:hover,
+.experience-clear-filters:hover {
+  background: var(--color-surface-secondary);
+  color: var(--color-text);
+}
+
+.experience-status-filter--active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+}
+
+.experience-clear-filters {
+  border-color: transparent;
+}
+
+/* Experience grid */
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-3);
+  align-items: stretch;
+}
+
+/* Experience card */
+.experience-record-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 190px;
+  padding: var(--spacing-4);
+  gap: var(--spacing-3);
+}
+
+.experience-record-top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  min-width: 0;
+}
+
+.experience-record-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+}
+
+.experience-record-heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  min-width: 0;
+}
+
+.experience-record-heading .ui-title {
+  overflow-wrap: anywhere;
+}
+
+.experience-record-category {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+  text-transform: capitalize;
+}
+
+.experience-record-top > .ui-badge {
+  flex-shrink: 0;
+}
+
+.experience-record-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  min-width: 0;
+}
+
+.experience-record-date {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+.experience-record-date svg {
+  flex-shrink: 0;
+}
+
+/* Card actions */
+.experience-record-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-3);
+  margin-top: auto;
+  padding-top: var(--spacing-3);
+  border-top: var(--border-width-1) solid var(--color-border);
+}
+
+.experience-record-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body-small);
+  cursor: pointer;
+  transition: color var(--duration-fast) ease;
+}
+
+.experience-record-actions button:hover {
+  color: var(--color-primary-hover, var(--color-primary));
+  text-decoration: underline;
+}
+
+.experience-record-actions button:focus-visible,
+.experience-status-filter:focus-visible,
+.experience-clear-filters:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-primary);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Empty state */
+.experience-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-3);
+  min-height: 240px;
+  padding: var(--spacing-6);
+  text-align: center;
+}
+
+.experience-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-secondary);
+  color: var(--color-text-muted);
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .experience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .experience-filters {
+    grid-template-columns:
+      minmax(180px, 1.3fr)
+      minmax(130px, 0.9fr)
+      minmax(130px, 0.9fr);
+  }
+}
+
+/* Mobile landscape */
+@media (max-width: 700px) {
+  .experience-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .experience-search {
+    grid-column: 1 / -1;
+  }
+
+  .experience-section-header {
+    align-items: flex-start;
+  }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-section-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .experience-section-header > button {
+    width: 100%;
+  }
+
+  .experience-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-search {
+    grid-column: auto;
+  }
+
+  .experience-status-filters {
+    gap: var(--spacing-2);
+  }
+
+  .experience-record-card {
+    min-height: 0;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .experience-status-filter,
+  .experience-clear-filters,
+  .experience-record-actions button {
+    transition: none;
+  }
+}

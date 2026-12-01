@@ -1,0 +1,217 @@
+/* ========================================
+   MODERN ALERT
+======================================== */
+
+.ui-alert {
+  --alert-accent: var(--color-info);
+  --alert-tint: var(--color-info-subtle);
+
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  width: 100%;
+  padding: var(--spacing-4) var(--spacing-4) var(--spacing-4) var(--spacing-5);
+  overflow: hidden;
+  isolation: isolate;
+
+  background: var(--alert-tint);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+
+  color: var(--color-text);
+  box-shadow: var(--shadow-card);
+
+  animation: alert-enter 200ms ease-out;
+}
+
+/* ========================================
+   ACCENT STRIP
+======================================== */
+
+.ui-alert::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--spacing-1);
+  background: var(--alert-accent);
+  border-radius: var(--radius-card) 0 0 var(--radius-card);
+}
+
+/* ========================================
+   SUBTLE DECORATIVE GLOW
+======================================== */
+
+.ui-alert::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--spacing-12) * -1);
+  left: calc(var(--spacing-8) * -1);
+  width: var(--spacing-24);
+  height: var(--spacing-24);
+
+  border-radius: var(--radius-full);
+  background: var(--alert-accent);
+  opacity: 0.07;
+  filter: blur(var(--spacing-1));
+  pointer-events: none;
+}
+
+/* ========================================
+   ICON
+======================================== */
+
+.ui-alert__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 var(--spacing-8);
+  width: var(--spacing-8);
+  height: var(--spacing-8);
+
+  border-radius: var(--radius-md);
+  background: color-mix(
+    in srgb,
+    var(--alert-accent) 13%,
+    var(--color-surface)
+  );
+
+  color: var(--alert-accent);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-title-medium);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+/* ========================================
+   CONTENT
+======================================== */
+
+.ui-alert__content {
+  flex: 1;
+  min-width: 0;
+  padding-top: var(--spacing-0);
+}
+
+.ui-alert__title {
+  margin: 0 0 var(--spacing-1);
+
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-label-large);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.ui-alert__message {
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body-large);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   CLOSE BUTTON
+======================================== */
+
+.ui-alert__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 var(--spacing-6);
+  width: var(--spacing-6);
+  height: var(--spacing-6);
+  margin: calc(var(--spacing-1) * -1);
+  padding: var(--spacing-0);
+
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-title-medium);
+  line-height: 1;
+  cursor: pointer;
+
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.ui-alert__close:hover {
+  background: color-mix(
+    in srgb,
+    var(--alert-accent) 12%,
+    transparent
+  );
+  color: var(--color-text);
+}
+
+.ui-alert__close:active {
+  transform: scale(0.92);
+}
+
+.ui-alert__close:focus-visible {
+  outline: 2px solid var(--alert-accent);
+  outline-offset: var(--spacing-1);
+}
+
+/* ========================================
+   VARIANTS
+======================================== */
+
+.ui-alert--success {
+  --alert-accent: var(--color-success);
+  --alert-tint: var(--color-success-subtle);
+}
+
+.ui-alert--warning {
+  --alert-accent: var(--color-warning);
+  --alert-tint: var(--color-warning-subtle);
+}
+
+.ui-alert--error {
+  --alert-accent: var(--color-danger);
+  --alert-tint: var(--color-danger-subtle);
+}
+
+.ui-alert--info {
+  --alert-accent: var(--color-info);
+  --alert-tint: var(--color-info-subtle);
+}
+
+/* ========================================
+   ANIMATION
+======================================== */
+
+@keyframes alert-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--spacing-2));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-alert {
+    animation: none;
+  }
+
+  .ui-alert__close {
+    transition: none;
+  }
+}

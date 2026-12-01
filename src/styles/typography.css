@@ -1,0 +1,150 @@
+:root {
+  /* Font family */
+  --font-family-base: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+
+  /* Font weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Body font sizes */
+  --font-size-body-small: 0.625rem;   /* 10px */
+  --font-size-body-medium: 0.6875rem; /* 11px */
+  --font-size-body-large: 0.75rem;    /* 12px */
+  --font-size-body-huge: 0.8125rem;   /* 13px */
+
+  /* Body line heights */
+  --line-height-body-small: 1.2;
+  --line-height-body-medium: 1.35;
+  --line-height-body-large: 1.4;
+  --line-height-body-huge: 1.45;
+
+  /* Title font sizes */
+  --font-size-title-small: 0.875rem;  /* 14px */
+  --font-size-title-medium: 1rem;     /* 16px */
+  --font-size-title-large: 1.125rem;  /* 18px */
+  --font-size-title-huge: 1.5rem;     /* 24px */
+
+  /* Title line heights */
+  --line-height-title-small: 1.25;
+  --line-height-title-medium: 1.25;
+  --line-height-title-large: 1.25;
+  --line-height-title-huge: 1.2;
+
+  /* Label font sizes */
+  --font-size-label-small: 0.625rem;  /* 10px */
+  --font-size-label-medium: 0.6875rem; /* 11px */
+  --font-size-label-large: 0.75rem;   /* 12px */
+  --font-size-label-huge: 0.8125rem;  /* 13px */
+
+  /* Label line heights */
+  --line-height-label-small: 1.2;
+  --line-height-label-medium: 1.3;
+  --line-height-label-large: 1.35;
+  --line-height-label-huge: 1.4;
+}
+
+/* Body */
+.body-small,
+.body-medium,
+.body-large,
+.body-huge {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-regular);
+  margin: 0;
+}
+
+.body-small {
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body-small);
+}
+
+.body-medium {
+  font-size: var(--font-size-body-medium);
+  line-height: var(--line-height-body-medium);
+}
+
+.body-large {
+  font-size: var(--font-size-body-large);
+  line-height: var(--line-height-body-large);
+}
+
+.body-huge {
+  font-size: var(--font-size-body-huge);
+  line-height: var(--line-height-body-huge);
+}
+
+/* Titles */
+.title-small,
+.title-medium,
+.title-large,
+.title-huge {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+}
+
+.title-small {
+  font-size: var(--font-size-title-small);
+  line-height: var(--line-height-title-small);
+}
+
+.title-medium {
+  font-size: var(--font-size-title-medium);
+  line-height: var(--line-height-title-medium);
+}
+
+.title-large {
+  font-size: var(--font-size-title-large);
+  line-height: var(--line-height-title-large);
+}
+
+.title-huge {
+  font-size: var(--font-size-title-huge);
+  line-height: var(--line-height-title-huge);
+}
+
+/* Labels */
+.label-small,
+.label-medium,
+.label-large,
+.label-huge {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-medium);
+}
+
+.label-small {
+  font-size: var(--font-size-label-small);
+  line-height: var(--line-height-label-small);
+}
+
+.label-medium {
+  font-size: var(--font-size-label-medium);
+  line-height: var(--line-height-label-medium);
+}
+
+.label-large {
+  font-size: var(--font-size-label-large);
+  line-height: var(--line-height-label-large);
+}
+
+.label-huge {
+  font-size: var(--font-size-label-huge);
+  line-height: var(--line-height-label-huge);
+}
+
+/* Label states */
+.label-required {
+  color: var(--color-danger, #dc2626);
+  font-weight: var(--font-weight-semibold);
+}
+
+.label-optional {
+  color: var(--color-text-muted, #737373);
+  font-size: var(--font-size-body-small);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body-small);
+}

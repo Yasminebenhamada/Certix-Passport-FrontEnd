@@ -1,0 +1,273 @@
+
+/* ========================================
+   SELECT FIELD
+======================================== */
+
+.ui-select-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  min-width: 0;
+  width: fit-content;
+}
+
+.ui-select-field--full-width {
+  width: 100%;
+}
+
+/* ========================================
+   LABEL
+======================================== */
+
+.ui-select__label {
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body-medium);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+.ui-select__required {
+  color: var(--color-danger);
+}
+
+/* ========================================
+   SELECT BASE
+======================================== */
+
+.ui-select {
+  --select-padding-y: var(--spacing-3);
+  --select-padding-left: var(--spacing-4);
+  --select-padding-right: var(--spacing-12);
+  --select-font-size: var(--font-size-body-medium);
+  --select-chevron-size: var(--spacing-4);
+  --select-chevron-offset: var(--spacing-4);
+
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+
+/* ========================================
+   SIZES
+   Match input.css padding and typography
+======================================== */
+
+
+/* ========================================
+   SIZES
+   Match input.css exactly
+======================================== */
+
+.ui-select--small {
+  --select-min-height: 36px;
+  --select-padding-y: 6px;
+  --select-padding-left: var(--spacing-3);
+  --select-padding-right: var(--spacing-10);
+  --select-font-size: var(--font-size-body-small);
+  --select-chevron-size: var(--spacing-3);
+  --select-chevron-offset: var(--spacing-3);
+}
+
+.ui-select--medium {
+  --select-min-height: 44px;
+  --select-padding-y: 10px;
+  --select-padding-left: var(--spacing-4);
+  --select-padding-right: var(--spacing-12);
+  --select-font-size: var(--font-size-body-medium);
+  --select-chevron-size: var(--spacing-4);
+  --select-chevron-offset: var(--spacing-4);
+}
+
+.ui-select--large {
+  --select-min-height: 52px;
+  --select-padding-y: 14px;
+  --select-padding-left: var(--spacing-4);
+  --select-padding-right: var(--spacing-12);
+  --select-font-size: var(--font-size-body-large);
+  --select-chevron-size: var(--spacing-5);
+  --select-chevron-offset: var(--spacing-4);
+}
+
+
+/* ========================================
+   SELECT CONTROL
+======================================== */
+
+.ui-select__control {
+  appearance: none;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+min-height: var(--select-min-height);
+  padding:
+    var(--select-padding-y)
+    var(--select-padding-right)
+    var(--select-padding-y)
+    var(--select-padding-left);
+
+  border: var(--border-width-thin, 1px) solid
+    var(--color-border-strong);
+  border-radius: var(--radius-input);
+  outline: none;
+
+  background-color: var(--color-surface);
+  color: var(--color-text);
+
+  font-family: var(--font-family-base);
+  font-size: var(--select-font-size);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+
+  cursor: pointer;
+
+  transition:
+    border-color var(--duration-fast, 150ms) ease,
+    box-shadow var(--duration-fast, 150ms) ease,
+    background-color var(--duration-fast, 150ms) ease;
+}
+
+/* ========================================
+   PLACEHOLDER / EMPTY VALUE
+======================================== */
+
+.ui-select__control:invalid {
+  color: var(--color-text-muted);
+}
+
+.ui-select__control option {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.ui-select__control option:disabled {
+  color: var(--color-text-muted);
+}
+
+/* ========================================
+   HOVER
+======================================== */
+
+.ui-select__control:hover:not(:disabled):not(:focus) {
+  border-color: var(--color-border-strong);
+}
+
+/* ========================================
+   FOCUS
+======================================== */
+
+.ui-select__control:focus,
+.ui-select__control:focus-visible {
+  border-color: var(--color-primary);
+  box-shadow:
+    0 0 0 var(--spacing-2)
+    color-mix(
+      in srgb,
+      var(--color-primary) 18%,
+      transparent
+    );
+}
+
+/* ========================================
+   DISABLED
+======================================== */
+
+.ui-select__control:disabled {
+  background-color: var(--color-surface-secondary);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled, 0.6);
+}
+
+/* ========================================
+   CHEVRON
+======================================== */
+
+.ui-select__chevron {
+  position: absolute;
+  top: 50%;
+  right: var(--select-chevron-offset);
+
+  display: block;
+  width: var(--select-chevron-size);
+  height: var(--select-chevron-size);
+
+  color: var(--color-text-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition:
+    color var(--duration-fast, 150ms) ease;
+}
+
+.ui-select:focus-within .ui-select__chevron {
+  color: var(--color-primary);
+}
+
+.ui-select--disabled .ui-select__chevron {
+  opacity: var(--opacity-disabled, 0.6);
+}
+
+/* ========================================
+   ERROR STATE
+======================================== */
+
+.ui-select--error .ui-select__control,
+.ui-select__control[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.ui-select--error .ui-select__control:focus,
+.ui-select--error .ui-select__control:focus-visible,
+.ui-select__control[aria-invalid="true"]:focus-visible {
+  border-color: var(--color-danger);
+  box-shadow:
+    0 0 0 var(--spacing-2)
+    color-mix(
+      in srgb,
+      var(--color-danger) 18%,
+      transparent
+    );
+}
+
+/* ========================================
+   HINT & ERROR TEXT
+======================================== */
+
+.ui-select__hint,
+.ui-select__error {
+  margin: 0;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ui-select__hint {
+  color: var(--color-text-muted);
+}
+
+.ui-select__error {
+  color: var(--color-danger);
+}
+
+/* ========================================
+   FULL WIDTH
+======================================== */
+
+.ui-select-field--full-width .ui-select {
+  width: 100%;
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-select__control,
+  .ui-select__chevron {
+    transition: none;
+  }
+}

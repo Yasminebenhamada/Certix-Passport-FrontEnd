@@ -1,0 +1,119 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-index-modal, 2000);
+  display: flex;
+  justify-content: flex-end;
+  background: var(--color-overlay, rgb(0 0 0 / 45%));
+  animation: modal-overlay-in var(--duration-normal, 200ms) ease;
+}
+
+.modal-drawer {
+  display: flex;
+  flex-direction: column;
+  width: min(var(--modal-width, 26.25rem), 100%);
+  height: 100%;
+  overflow-y: auto;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-left: var(--border-width-thin, 1px) solid var(--color-border);
+  box-shadow: var(--shadow-modal, var(--shadow-xl));
+  animation: modal-slide-in var(--duration-slow, 300ms) ease;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  padding: var(--spacing-10) var(--spacing-12);
+  border-bottom: var(--border-width-thin, 1px) solid var(--color-border);
+}
+
+.modal-title {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-title-large);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+}
+
+.modal-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: var(--spacing-16);
+  height: var(--spacing-16);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-title-huge);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast, 150ms) ease,
+    color var(--duration-fast, 150ms) ease,
+    box-shadow var(--duration-fast, 150ms) ease;
+}
+
+.modal-close:hover {
+  background: var(--color-surface-secondary);
+  color: var(--color-text);
+}
+
+.modal-close:focus-visible {
+  outline: var(--border-width-focus, 2px) solid var(--color-primary);
+  outline-offset: var(--spacing-1);
+}
+
+.modal-body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--spacing-12);
+}
+
+@keyframes modal-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes modal-overlay-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 30rem) {
+  .modal-drawer {
+    width: 100%;
+  }
+
+  .modal-header,
+  .modal-body {
+    padding: var(--spacing-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay,
+  .modal-drawer {
+    animation: none;
+  }
+
+  .modal-close {
+    transition: none;
+  }
+}

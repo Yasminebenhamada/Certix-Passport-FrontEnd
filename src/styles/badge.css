@@ -1,0 +1,116 @@
+/* ========================================
+   BADGE BASE
+======================================== */
+
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--spacing-2) var(--spacing-4);
+
+  border: var(--border-width-thin, 1px) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-secondary);
+  color: var(--color-text-secondary);
+
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-label-medium);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+
+  white-space: nowrap;
+  vertical-align: middle;
+
+  transition:
+    background-color var(--duration-fast, 150ms) ease,
+    border-color var(--duration-fast, 150ms) ease,
+    color var(--duration-fast, 150ms) ease;
+}
+
+/* ========================================
+   SIZES
+======================================== */
+
+.ui-badge--small {
+  gap: var(--spacing-1);
+  padding: var(--spacing-1) var(--spacing-2);
+  font-size: var(--font-size-label-small);
+}
+
+.ui-badge--medium {
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-4);
+  font-size: var(--font-size-label-medium);
+}
+
+.ui-badge--large {
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) var(--spacing-4);
+  font-size: var(--font-size-label-large);
+}
+
+/* ========================================
+   VARIANTS
+======================================== */
+
+.ui-badge--default {
+  background: var(--color-surface-secondary);
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+}
+
+.ui-badge--primary {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.ui-badge--success {
+  background: var(--color-success-subtle);
+  color: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.ui-badge--warning {
+  background: var(--color-warning-subtle);
+  color: var(--color-warning);
+  border-color: var(--color-warning);
+}
+
+.ui-badge--danger {
+  background: var(--color-danger-subtle);
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.ui-badge--info {
+  background: var(--color-info-subtle);
+  color: var(--color-info);
+  border-color: var(--color-info);
+}
+
+/* ========================================
+   DOT INDICATOR
+======================================== */
+
+.ui-badge__dot {
+  display: inline-block;
+  flex: 0 0 var(--spacing-2);
+  width: var(--spacing-2);
+  height: var(--spacing-2);
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-badge {
+    transition: none;
+  }
+}

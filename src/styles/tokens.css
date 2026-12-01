@@ -1,0 +1,165 @@
+:root {
+  /* ================================
+     SPACING
+     Compact scale: 2px base
+  ================================= */
+
+  --spacing-0: 0;
+  --spacing-1: 0.125rem;  /* 2px */
+  --spacing-2: 0.25rem;   /* 4px */
+  --spacing-3: 0.375rem;  /* 6px */
+  --spacing-4: 0.5rem;    /* 8px */
+  --spacing-5: 0.625rem;  /* 10px */
+  --spacing-6: 0.75rem;   /* 12px */
+  --spacing-7: 0.875rem; /* 14px */
+  --spacing-8: 1rem;      /* 16px */
+  --spacing-9: 1.125rem; /* 18px */
+  --spacing-10: 1.25rem;  /* 20px */
+  --spacing-12: 1.5rem;   /* 24px */
+  --spacing-16: 2rem;     /* 32px */
+  --spacing-20: 2.5rem;   /* 40px */
+  --spacing-24: 3rem;     /* 48px */
+
+
+  /* ================================
+     BORDER RADIUS
+  ================================= */
+
+  --radius-none: 0;
+  --radius-sm: 0.1875rem; /* 3px */
+  --radius-md: 0.3125rem; /* 5px */
+  --radius-lg: 0.5rem;    /* 8px */
+  --radius-xl: 0.75rem;   /* 12px */
+  --radius-2xl: 1rem;     /* 16px */
+  --radius-full: 9999px;
+
+
+  /* ================================
+     SHADOWS
+  ================================= */
+
+  --shadow-none: none;
+
+  --shadow-sm:
+    0 1px 2px rgb(23 33 59 / 4%);
+
+  --shadow-md:
+    0 2px 4px -1px rgb(23 33 59 / 6%),
+    0 1px 2px -1px rgb(23 33 59 / 4%);
+
+  --shadow-lg:
+    0 6px 10px -3px rgb(23 33 59 / 7%),
+    0 2px 4px -2px rgb(23 33 59 / 4%);
+
+  --shadow-xl:
+    0 12px 18px -4px rgb(23 33 59 / 8%),
+    0 4px 6px -3px rgb(23 33 59 / 4%);
+
+  --shadow-2xl:
+    0 20px 35px -10px rgb(23 33 59 / 15%);
+
+
+  /* ================================
+     COMPONENT-SPECIFIC TOKENS
+  ================================= */
+
+  --radius-button: var(--radius-md);
+  --radius-input: var(--radius-md);
+  --radius-card: var(--radius-lg);
+  --radius-modal: var(--radius-xl);
+
+  --shadow-card: var(--shadow-sm);
+  --shadow-card-hover: var(--shadow-md);
+  --shadow-dropdown: var(--shadow-lg);
+  --shadow-modal: var(--shadow-xl);
+
+
+  /* ================================
+     SEMANTIC COLORS
+  ================================= */
+
+  --color-success: #15803d;
+  --color-success-subtle: #dcfce7;
+
+  --color-warning: #b45309;
+  --color-warning-subtle: #fef3c7;
+
+  --color-info: #1d4ed8;
+  --color-info-subtle: #dbeafe;
+
+  /* Border tokens */
+  --border-width-thin: 1px;
+  --border-width-focus: 2px;
+  --border-width-thick: 3px;
+
+  /* Motion tokens */
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 700ms;
+  --duration-slower: 1800ms;
+
+  /* State tokens */
+  --opacity-disabled: 0.6;
+
+  --layout-min-width: 20rem;
+  --line-height-normal: 1.5;
+
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --disabled-opacity: 0.55;
+
+  --transition-fast: 160ms;
+  --transition-normal: 180ms;
+
+  /* ================================
+     CARD WIDTHS
+  ================================= */
+
+  --card-width-small: 20rem;
+  --card-width-medium: 28rem;
+  --card-width-large: 36rem;
+  --card-width-extra-large: 48rem;
+  --card-width-full: 100%;
+
+
+  /* ================================
+     WIDTH & HEIGHT
+  ================================= */
+
+  /* Width scale */
+  --width-xs: 20rem;
+  --width-sm: 24rem;
+  --width-md: 32rem;
+  --width-lg: 40rem;
+  --width-xl: 48rem;
+  --width-2xl: 64rem;
+  --width-3xl: 80rem;
+  --width-full: 100%;
+  --width-screen: 100vw;
+  --width-auto: auto;
+
+  /* Max-width scale */
+  --max-width-xs: 20rem;
+  --max-width-sm: 24rem;
+  --max-width-md: 28rem;
+  --max-width-lg: 32rem;
+  --max-width-xl: 36rem;
+  --max-width-2xl: 42rem;
+  --max-width-3xl: 48rem;
+  --max-width-none: none;
+
+  /* Min-width */
+  --min-width-0: 0;
+  --min-width-xs: 16rem;
+  --min-width-sm: 20rem;
+  --min-width-md: 24rem;
+  --min-width-lg: 32rem;
+
+  /* Height */
+  --height-auto: auto;
+  --height-full: 100%;
+  --height-screen: 100vh;
+
+
+  
+}
