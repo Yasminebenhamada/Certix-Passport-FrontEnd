@@ -74,7 +74,7 @@
 
 .experience-search-input > svg {
   position: absolute;
-  left: var(--spacing-3);
+  left: var(--spacing-6);
   z-index: 1;
   width: 16px;
   height: 16px;
@@ -90,7 +90,7 @@
 
 .experience-search-input .ui-input {
   width: 100%;
-  padding-left: var(--spacing-8);
+  padding-left: var(--spacing-20);
   box-sizing: border-box;
 }
 /* Design-system Select */

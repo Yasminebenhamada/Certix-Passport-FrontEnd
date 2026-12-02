@@ -9,6 +9,8 @@ import ForgotPassword from "./pages/auth/ForgotPassword";
 import App from "./App";
 import { SettingsPage } from "./pages/dashboard/settings/SettingsPage";
 import ExperiencePage from "./pages/dashboard/experiences/ExperiencePage";
+import ActivitiesPage from "./pages/dashboard/activities/ActivitiesPage";
+import PersonalProjectsPage from "./pages/dashboard/projects/PersonalProjectsPage";
 import AchievementsPage from "./pages/dashboard/AchievementsPage";
 
 function Certix() {
@@ -46,12 +48,12 @@ function Certix() {
 
           <Route
             path="activities"
-            element={<Page title="Activities" />}
+            element={<ActivitiesPage />}
           />
 
           <Route
             path="projects"
-            element={<Page title="Personal projects" />}
+            element={<PersonalProjectsPage />}
           />
 
           <Route
