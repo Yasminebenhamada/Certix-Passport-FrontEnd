@@ -299,12 +299,27 @@ export default function PersonalProjectsPage() {
       </div>
 
       <Card>
-        <div className="projects-toolbar">
-          <span className="projects-count">
-            {filteredProjects.length}{" "}
-            {filteredProjects.length === 1 ? "project" : "projects"}
-          </span>
+        <div className="projects-section-header">
+          <div>
+            <Title size="medium">Project Portfolio</Title>
+            <span className="projects-count">
+              {filteredProjects.length}{" "}
+              {filteredProjects.length === 1 ? "project" : "projects"}
+            </span>
+          </div>
 
+          <Button
+            type="button"
+            variant="primary"
+            size="medium"
+            onClick={openAddModal}
+          >
+            <Upload size={16} />
+            Add Project
+          </Button>
+        </div>
+
+        <div className="projects-filters">
           <div className="projects-search">
             <Label htmlFor="projectSearch">Search</Label>
 
@@ -339,16 +354,6 @@ export default function PersonalProjectsPage() {
               </option>
             ))}
           </Select>
-
-          <Button
-            type="button"
-            variant="primary"
-            size="medium"
-            onClick={openAddModal}
-          >
-            <Upload size={16} />
-            Add Project
-          </Button>
         </div>
 
         {filteredProjects.length > 0 ? (
