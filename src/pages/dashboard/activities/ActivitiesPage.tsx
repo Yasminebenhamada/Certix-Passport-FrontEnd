@@ -609,11 +609,11 @@ export default function ActivitiesPage() {
                   </div>
 
                   <div className="activity-record-heading">
+                    <Title size="small">{activity.title}</Title>
+
                     <span className="activity-record-category">
                       {activity.category}
                     </span>
-
-                    <Title size="small">{activity.title}</Title>
                   </div>
 
                   <Badge

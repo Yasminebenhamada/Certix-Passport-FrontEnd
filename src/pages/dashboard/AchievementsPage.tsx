@@ -513,11 +513,11 @@ export default function AchievementsPage() {
                   </div>
 
                   <div className="achievement-record-heading">
+                    <Title size="small">{item.title}</Title>
+
                     <span className="achievement-record-category">
                       {item.category}
                     </span>
-
-                    <Title size="small">{item.title}</Title>
                   </div>
 
                   <Badge variant={getStatusVariant(item.status)} size="small">

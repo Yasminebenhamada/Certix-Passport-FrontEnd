@@ -285,13 +285,13 @@ export default function ExperiencePage() {
                   </div>
 
                   <div className="experience-record-heading">
-                    <span className="experience-record-category">
-                      {experience.category}
-                    </span>
-
                     <Title size="small">
                       {experience.title}
                     </Title>
+
+                    <span className="experience-record-category">
+                      {experience.category}
+                    </span>
                   </div>
 <Badge variant={getStatusVariant(experience.status)} size="small" dot>
   {experience.status}

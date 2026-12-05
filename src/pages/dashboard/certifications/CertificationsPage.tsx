@@ -488,11 +488,11 @@ export default function CertificationsPage() {
                   </div>
 
                   <div className="certification-record-heading">
+                    <Title size="small">{cert.title}</Title>
+
                     <span className="certification-record-category">
                       {cert.category}
                     </span>
-
-                    <Title size="small">{cert.title}</Title>
                   </div>
 
                   <Badge variant={getStatusVariant(cert.status)} size="small">

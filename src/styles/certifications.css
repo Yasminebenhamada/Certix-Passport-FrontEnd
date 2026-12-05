@@ -182,17 +182,20 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--spacing-1);
+  gap: 2px;
   min-width: 0;
 }
 
-.certification-record-heading .ui-title {
+.certification-record-heading .title {
+  margin: 0;
+  line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
 .certification-record-category {
   color: var(--color-text-muted);
   font-size: var(--font-size-caption);
+  line-height: 1.2;
   text-transform: lowercase;
 }
 
