@@ -12,6 +12,7 @@ import ExperiencePage from "./pages/dashboard/experiences/ExperiencePage";
 import ActivitiesPage from "./pages/dashboard/activities/ActivitiesPage";
 import PersonalProjectsPage from "./pages/dashboard/projects/PersonalProjectsPage";
 import HelpPage from "./pages/dashboard/help/HelpPage";
+import CertificationsPage from "./pages/dashboard/certifications/CertificationsPage";
 import AchievementsPage from "./pages/dashboard/AchievementsPage";
 
 function Certix() {
@@ -39,7 +40,7 @@ function Certix() {
 
           <Route
             path="certifications"
-            element={<Page title="Certifications" />}
+            element={<CertificationsPage />}
           />
 
           <Route
