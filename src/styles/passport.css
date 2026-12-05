@@ -1,0 +1,165 @@
+.passport-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-5);
+  width: 100%;
+  min-width: 0;
+}
+
+/* Profile summary card */
+.passport-profile-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  padding: var(--spacing-5);
+}
+
+.passport-profile-main {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-width: 0;
+}
+
+.passport-profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  min-width: 0;
+}
+
+.passport-profile-meta {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+.passport-verified-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  flex-shrink: 0;
+}
+
+/* Filter pills */
+.passport-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+
+.passport-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 var(--spacing-4);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body-small);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.passport-filter-pill:hover {
+  background: var(--color-surface-secondary);
+  color: var(--color-text);
+}
+
+.passport-filter-pill--active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.passport-filter-pill:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-primary);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Verified records list */
+.passport-records-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.passport-record-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  padding: var(--spacing-4) var(--spacing-5);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.passport-record-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.passport-record-meta {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.passport-record-org {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+.passport-record-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  margin-top: var(--spacing-1);
+}
+
+/* Modal helpers */
+.passport-modal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.passport-modal-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-3);
+  padding: var(--spacing-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-secondary);
+}
+
+.passport-modal-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.passport-modal-meta-label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+@media (max-width: 640px) {
+  .passport-profile-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .passport-modal-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}

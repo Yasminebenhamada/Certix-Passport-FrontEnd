@@ -13,6 +13,7 @@ import ActivitiesPage from "./pages/dashboard/activities/ActivitiesPage";
 import PersonalProjectsPage from "./pages/dashboard/projects/PersonalProjectsPage";
 import HelpPage from "./pages/dashboard/help/HelpPage";
 import CertificationsPage from "./pages/dashboard/certifications/CertificationsPage";
+import PassportPage from "./pages/dashboard/passport/PassportPage";
 import AchievementsPage from "./pages/dashboard/AchievementsPage";
 
 function Certix() {
@@ -30,7 +31,7 @@ function Certix() {
 
           <Route
             path="passport"
-            element={<Page title="My digital passport" />}
+            element={<PassportPage />}
           />
 
           <Route
