@@ -11,6 +11,7 @@ import { SettingsPage } from "./pages/dashboard/settings/SettingsPage";
 import ExperiencePage from "./pages/dashboard/experiences/ExperiencePage";
 import ActivitiesPage from "./pages/dashboard/activities/ActivitiesPage";
 import PersonalProjectsPage from "./pages/dashboard/projects/PersonalProjectsPage";
+import HelpPage from "./pages/dashboard/help/HelpPage";
 import AchievementsPage from "./pages/dashboard/AchievementsPage";
 
 function Certix() {
@@ -68,7 +69,7 @@ function Certix() {
 
           <Route
             path="help"
-            element={<Page title="Help & support" />}
+            element={<HelpPage />}
           />
         </Route>
 
