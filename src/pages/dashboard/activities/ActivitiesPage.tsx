@@ -1,14 +1,5 @@
 import { useMemo, useState, type FormEvent } from "react";
-import {
-  Activity as ActivityIcon,
-  Calendar,
-  Check,
-  Clock,
-  FileText,
-  Search,
-  Upload,
-  X,
-} from "lucide-react";
+import { Activity as ActivityIcon, Search, Upload } from "lucide-react";
 import { Title } from "../../../components/ui/typography/Title";
 import { Body } from "../../../components/ui/typography/Body";
 import { Label } from "../../../components/ui/typography/Label";
@@ -16,276 +7,22 @@ import { Card } from "../../../components/ui/global/Card";
 import { Button } from "../../../components/ui/global/Button";
 import { Input } from "../../../components/ui/global/Input";
 import { Select } from "../../../components/ui/global/Select";
-import { Badge } from "../../../components/ui/global/Badge";
-import { Modal } from "../../../components/ui/global/Modal";
-import { TextArea } from "../../../components/ui/global/TextArea";
-import { Alert } from "../../../components/ui/global/Alert";
 import { useToast } from "../../../components/ui/global/Toast";
-
-type ActivityStatus = "Verified" | "Pending" | "Rejected" | "Draft";
-type ActivityCategory = "workshop" | "talk" | "community" | "event";
-
-type ActivityRecord = {
-  id: number;
-  category: ActivityCategory;
-  title: string;
-  organization: string;
-  date: string;
-  isoDate: string;
-  participationType: string;
-  submissionState: "Submitted" | "Draft";
-  status: ActivityStatus;
-  description: string;
-  rejectionReason?: string;
-};
-
-type ActivityFormState = {
-  title: string;
-  category: ActivityCategory;
-  organization: string;
-  isoDate: string;
-  participationType: string;
-  description: string;
-};
-
-const initialActivities: ActivityRecord[] = [
-  {
-    id: 1,
-    category: "workshop",
-    title: "Design Thinking Bootcamp",
-    organization: "Innovate Club",
-    date: "18 Oct 2026",
-    isoDate: "2026-10-18",
-    participationType: "attendance",
-    submissionState: "Submitted",
-    status: "Verified",
-    description:
-      "Full-day hands-on workshop covering user empathy mapping, rapid prototyping, and usability testing.",
-  },
-  {
-    id: 2,
-    category: "workshop",
-    title: "Design Systems Workshop",
-    organization: "Innovate Club",
-    date: "2 Oct 2026",
-    isoDate: "2026-10-02",
-    participationType: "attendance",
-    submissionState: "Submitted",
-    status: "Rejected",
-    description:
-      "Practical session on building scalable UI token libraries and component documentation in Figma.",
-    rejectionReason:
-      "Uploaded attendance proof was unreadable. Please attach a clear certificate or organizer confirmation and resubmit.",
-  },
-  {
-    id: 3,
-    category: "talk",
-    title: "Founder Fireside: Building in Tunisia",
-    organization: "Innovate Club",
-    date: "28 Sept 2026",
-    isoDate: "2026-09-28",
-    participationType: "attendance",
-    submissionState: "Submitted",
-    status: "Verified",
-    description:
-      "Interactive Q&A with local tech founders on product-market fit, early hiring, and bootstrapping.",
-  },
-  {
-    id: 4,
-    category: "community",
-    title: "UI Critique Circle",
-    organization: "UX Tunisia Collective",
-    date: "22 Aug 2026",
-    isoDate: "2026-08-22",
-    participationType: "attendance",
-    submissionState: "Submitted",
-    status: "Verified",
-    description:
-      "Peer review session focused on improving visual hierarchy, contrast, and responsive layouts.",
-  },
-  {
-    id: 5,
-    category: "workshop",
-    title: "Accessibility in Product Design",
-    organization: "Open Design MENA",
-    date: "19 Jul 2026",
-    isoDate: "2026-07-19",
-    participationType: "attendance",
-    submissionState: "Submitted",
-    status: "Verified",
-    description:
-      "Deep dive into WCAG 2.2 AA guidelines, keyboard navigation, and screen-reader-friendly patterns.",
-  },
-  {
-    id: 6,
-    category: "event",
-    title: "Campus Entrepreneurship Week",
-    organization: "University of Carthage",
-    date: "10 Jun 2026",
-    isoDate: "2026-06-10",
-    participationType: "attendance",
-    submissionState: "Submitted",
-    status: "Verified",
-    description:
-      "Three-day campus summit featuring startup pitches, mentoring clinics, and networking booths.",
-  },
-  {
-    id: 7,
-    category: "workshop",
-    title: "Frontend Performance Clinic",
-    organization: "Web Craft Tunisia",
-    date: "14 May 2026",
-    isoDate: "2026-05-14",
-    participationType: "participation",
-    submissionState: "Submitted",
-    status: "Verified",
-    description:
-      "Measured Core Web Vitals and optimized bundle splitting on a sample React application.",
-  },
-  {
-    id: 8,
-    category: "talk",
-    title: "AI-Assisted Prototyping",
-    organization: "Product Guild",
-    date: "30 Apr 2026",
-    isoDate: "2026-04-30",
-    participationType: "attendance",
-    submissionState: "Submitted",
-    status: "Verified",
-    description:
-      "Explored workflows for turning early product specs into testable interactive prototypes.",
-  },
-  {
-    id: 9,
-    category: "community",
-    title: "Open Source Saturday",
-    organization: "TunisJS",
-    date: "11 Apr 2026",
-    isoDate: "2026-04-11",
-    participationType: "contribution",
-    submissionState: "Submitted",
-    status: "Verified",
-    description:
-      "Contributed documentation improvements and UI bug fixes to community-maintained libraries.",
-  },
-  {
-    id: 10,
-    category: "event",
-    title: "Spring Hackathon Demo Day",
-    organization: "Innovate Club",
-    date: "22 Mar 2026",
-    isoDate: "2026-03-22",
-    participationType: "participation",
-    submissionState: "Submitted",
-    status: "Verified",
-    description:
-      "Presented a 48-hour student civic-tech prototype to a panel of industry mentors.",
-  },
-  {
-    id: 11,
-    category: "workshop",
-    title: "Git & Collaborative Workflows",
-    organization: "University of Carthage",
-    date: "05 Mar 2026",
-    isoDate: "2026-03-05",
-    participationType: "attendance",
-    submissionState: "Submitted",
-    status: "Verified",
-    description:
-      "Hands-on training on branching strategies, pull request reviews, and resolving merge conflicts.",
-  },
-  {
-    id: 12,
-    category: "talk",
-    title: "Career Paths in Product Engineering",
-    organization: "Alumni Network",
-    date: "18 Feb 2026",
-    isoDate: "2026-02-18",
-    participationType: "attendance",
-    submissionState: "Submitted",
-    status: "Verified",
-    description:
-      "Panel discussion with alumni working across frontend engineering and product design.",
-  },
-  {
-    id: 13,
-    category: "community",
-    title: "Portfolio Review Night",
-    organization: "UX Tunisia Collective",
-    date: "29 Jan 2026",
-    isoDate: "2026-01-29",
-    participationType: "attendance",
-    submissionState: "Submitted",
-    status: "Verified",
-    description:
-      "1-on-1 feedback sessions on case study storytelling and project presentation.",
-  },
-];
-
-const statusFilters = [
-  "All",
-  "Verified",
-  "Pending",
-  "Rejected",
-  "Draft",
-] as const;
-
-type StatusFilter = (typeof statusFilters)[number];
-
-const categoryOptions: ActivityCategory[] = [
-  "workshop",
-  "talk",
-  "community",
-  "event",
-];
-
-const emptyFormState: ActivityFormState = {
-  title: "",
-  category: "workshop",
-  organization: "",
-  isoDate: "",
-  participationType: "attendance",
-  description: "",
-};
-
-function getStatusVariant(
-  status: ActivityStatus
-): "success" | "warning" | "danger" | "default" {
-  switch (status) {
-    case "Verified":
-      return "success";
-    case "Pending":
-      return "warning";
-    case "Rejected":
-      return "danger";
-    case "Draft":
-      return "default";
-  }
-}
-
-function renderStatusIcon(status: ActivityStatus) {
-  switch (status) {
-    case "Verified":
-      return <Check size={12} aria-hidden="true" />;
-    case "Rejected":
-      return <X size={12} aria-hidden="true" />;
-    case "Pending":
-      return <Clock size={12} aria-hidden="true" />;
-    case "Draft":
-      return <FileText size={12} aria-hidden="true" />;
-  }
-}
-
-function formatDisplayDate(isoDate: string): string {
-  if (!isoDate) return "";
-  const parsed = new Date(`${isoDate}T00:00:00`);
-  if (Number.isNaN(parsed.getTime())) return isoDate;
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  }).format(parsed);
-}
+import {
+  RECORD_STATUS_FILTERS,
+  formatDisplayDate,
+  type RecordStatusFilter,
+} from "../shared/recordHelpers";
+import {
+  activityCategories,
+  emptyActivityForm,
+  initialActivities,
+  type ActivityFormState,
+  type ActivityRecord,
+} from "./activities.data";
+import { ActivityCard } from "./ActivityCard";
+import { ActivityDetailsModal } from "./ActivityDetailsModal";
+import { ActivityFormModal } from "./ActivityFormModal";
 
 export default function ActivitiesPage() {
   const { showToast } = useToast();
@@ -295,7 +32,7 @@ export default function ActivitiesPage() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
   const [sort, setSort] = useState<"newest" | "oldest">("newest");
-  const [activeFilter, setActiveFilter] = useState<StatusFilter>("All");
+  const [activeFilter, setActiveFilter] = useState<RecordStatusFilter>("All");
 
   const [viewingActivity, setViewingActivity] =
     useState<ActivityRecord | null>(null);
@@ -304,7 +41,7 @@ export default function ActivitiesPage() {
     null
   );
   const [formState, setFormState] =
-    useState<ActivityFormState>(emptyFormState);
+    useState<ActivityFormState>(emptyActivityForm);
   const [formError, setFormError] = useState<string | null>(null);
 
   const filteredActivities = useMemo(() => {
@@ -333,7 +70,7 @@ export default function ActivitiesPage() {
     });
   }, [activities, search, category, sort, activeFilter]);
 
-  const getStatusCount = (status: StatusFilter) => {
+  const getStatusCount = (status: RecordStatusFilter) => {
     if (status === "All") return activities.length;
     return activities.filter((item) => item.status === status).length;
   };
@@ -347,7 +84,7 @@ export default function ActivitiesPage() {
 
   const openAddModal = () => {
     setEditingActivityId(null);
-    setFormState(emptyFormState);
+    setFormState(emptyActivityForm);
     setFormError(null);
     setIsFormOpen(true);
   };
@@ -486,7 +223,6 @@ export default function ActivitiesPage() {
 
   return (
     <div className="activities-page">
-      {/* Page heading */}
       <div className="activities-page-header">
         <div className="activities-page-heading">
           <Title size="large">Activities</Title>
@@ -497,7 +233,6 @@ export default function ActivitiesPage() {
         </div>
       </div>
 
-      {/* Activity records */}
       <Card>
         <div className="activities-section-header">
           <div>
@@ -518,7 +253,6 @@ export default function ActivitiesPage() {
           </Button>
         </div>
 
-        {/* Filters */}
         <div className="activities-filters">
           <div className="activities-search">
             <Label htmlFor="activitySearch">Search</Label>
@@ -548,7 +282,7 @@ export default function ActivitiesPage() {
             onChange={(event) => setCategory(event.target.value)}
           >
             <option value="all">all</option>
-            {categoryOptions.map((item) => (
+            {activityCategories.map((item) => (
               <option key={item} value={item}>
                 {item}
               </option>
@@ -570,9 +304,8 @@ export default function ActivitiesPage() {
           </Select>
         </div>
 
-        {/* Status filters */}
         <div className="activities-status-filters">
-          {statusFilters.map((status) => (
+          {RECORD_STATUS_FILTERS.map((status) => (
             <button
               key={status}
               type="button"
@@ -598,73 +331,16 @@ export default function ActivitiesPage() {
           </button>
         </div>
 
-        {/* Activity cards */}
         {filteredActivities.length > 0 ? (
           <div className="activities-grid">
             {filteredActivities.map((activity) => (
-              <Card key={activity.id} className="activity-record-card">
-                <div className="activity-record-top">
-                  <div className="activity-record-icon" aria-hidden="true">
-                    <Calendar size={18} />
-                  </div>
-
-                  <div className="activity-record-heading">
-                    <Title size="small">{activity.title}</Title>
-
-                    <span className="activity-record-category">
-                      {activity.category}
-                    </span>
-                  </div>
-
-                  <Badge
-                    variant={getStatusVariant(activity.status)}
-                    size="small"
-                  >
-                    {renderStatusIcon(activity.status)}
-                    {activity.status}
-                  </Badge>
-                </div>
-
-                <div className="activity-record-details">
-                  <Body size="small">{activity.organization}</Body>
-
-                  <div className="activity-record-date">
-                    <Calendar size={13} aria-hidden="true" />
-                    <span>{activity.date}</span>
-                  </div>
-
-                  <span className="activity-record-meta">
-                    {activity.participationType} • {activity.submissionState}
-                  </span>
-                </div>
-
-                <div className="activity-record-actions">
-                  <button
-                    type="button"
-                    onClick={() => setViewingActivity(activity)}
-                  >
-                    View record
-                  </button>
-
-                  {activity.status !== "Verified" && (
-                    <button
-                      type="button"
-                      onClick={() => openEditModal(activity)}
-                    >
-                      Edit
-                    </button>
-                  )}
-
-                  {activity.status === "Rejected" && (
-                    <button
-                      type="button"
-                      onClick={() => handleResubmit(activity)}
-                    >
-                      Resubmit
-                    </button>
-                  )}
-                </div>
-              </Card>
+              <ActivityCard
+                key={activity.id}
+                activity={activity}
+                onView={setViewingActivity}
+                onEdit={openEditModal}
+                onResubmit={handleResubmit}
+              />
             ))}
           </div>
         ) : (
@@ -691,237 +367,23 @@ export default function ActivitiesPage() {
         )}
       </Card>
 
-      {/* View record modal */}
-      <Modal
-        open={viewingActivity !== null}
+      <ActivityDetailsModal
+        activity={viewingActivity}
         onClose={() => setViewingActivity(null)}
-        title={viewingActivity?.title ?? "Activity record"}
-        width="460px"
-      >
-        {viewingActivity && (
-          <div className="activity-modal-stack">
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <Badge
-                variant={getStatusVariant(viewingActivity.status)}
-                size="small"
-              >
-                {renderStatusIcon(viewingActivity.status)}
-                {viewingActivity.status}
-              </Badge>
-              <span className="activity-record-category">
-                {viewingActivity.category}
-              </span>
-            </div>
+        onEdit={openEditModal}
+        onResubmit={handleResubmit}
+      />
 
-            {viewingActivity.status === "Rejected" &&
-              viewingActivity.rejectionReason && (
-                <Alert variant="error" title="Review feedback">
-                  {viewingActivity.rejectionReason}
-                </Alert>
-              )}
-
-            <div className="activity-modal-meta-grid">
-              <div className="activity-modal-meta-item">
-                <span className="activity-modal-meta-label">Organization</span>
-                <Body size="small">{viewingActivity.organization}</Body>
-              </div>
-
-              <div className="activity-modal-meta-item">
-                <span className="activity-modal-meta-label">Date</span>
-                <Body size="small">{viewingActivity.date}</Body>
-              </div>
-
-              <div className="activity-modal-meta-item">
-                <span className="activity-modal-meta-label">Participation</span>
-                <Body size="small">{viewingActivity.participationType}</Body>
-              </div>
-
-              <div className="activity-modal-meta-item">
-                <span className="activity-modal-meta-label">Submission</span>
-                <Body size="small">{viewingActivity.submissionState}</Body>
-              </div>
-            </div>
-
-            <div className="activity-modal-field">
-              <Label size="small">Description</Label>
-              <Body size="small">{viewingActivity.description}</Body>
-            </div>
-
-            <div className="activity-modal-actions">
-              {viewingActivity.status !== "Verified" && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="small"
-                  onClick={() => openEditModal(viewingActivity)}
-                >
-                  Edit
-                </Button>
-              )}
-
-              {viewingActivity.status === "Rejected" && (
-                <Button
-                  type="button"
-                  variant="primary"
-                  size="small"
-                  onClick={() => handleResubmit(viewingActivity)}
-                >
-                  Resubmit
-                </Button>
-              )}
-
-              <Button
-                type="button"
-                variant="secondary"
-                size="small"
-                onClick={() => setViewingActivity(null)}
-              >
-                Close
-              </Button>
-            </div>
-          </div>
-        )}
-      </Modal>
-
-      {/* Add / Edit activity modal */}
-      <Modal
+      <ActivityFormModal
         open={isFormOpen}
+        isEditing={editingActivityId !== null}
+        formState={formState}
+        setFormState={setFormState}
+        formError={formError}
         onClose={closeFormModal}
-        title={editingActivityId !== null ? "Edit activity" : "Add activity"}
-        width="460px"
-      >
-        <form className="activity-modal-stack" onSubmit={handleFormSubmit}>
-          {formError && (
-            <Alert variant="error" title="Missing information">
-              {formError}
-            </Alert>
-          )}
-
-          <div className="activity-modal-field">
-            <Label htmlFor="activity-form-title" size="small" required>
-              Activity title
-            </Label>
-            <Input
-              id="activity-form-title"
-              fullWidth
-              placeholder="e.g. Design Thinking Bootcamp"
-              value={formState.title}
-              onChange={(event) =>
-                setFormState((prev) => ({
-                  ...prev,
-                  title: event.target.value,
-                }))
-              }
-            />
-          </div>
-
-          <Select
-            id="activity-form-category"
-            label="Category"
-            fullWidth
-            value={formState.category}
-            onChange={(event) =>
-              setFormState((prev) => ({
-                ...prev,
-                category: event.target.value as ActivityCategory,
-              }))
-            }
-          >
-            {categoryOptions.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </Select>
-
-          <div className="activity-modal-field">
-            <Label htmlFor="activity-form-org" size="small" required>
-              Organization
-            </Label>
-            <Input
-              id="activity-form-org"
-              fullWidth
-              placeholder="e.g. Innovate Club"
-              value={formState.organization}
-              onChange={(event) =>
-                setFormState((prev) => ({
-                  ...prev,
-                  organization: event.target.value,
-                }))
-              }
-            />
-          </div>
-
-          <div className="activity-modal-field">
-            <Label htmlFor="activity-form-date" size="small" required>
-              Date
-            </Label>
-            <Input
-              id="activity-form-date"
-              type="date"
-              fullWidth
-              value={formState.isoDate}
-              onChange={(event) =>
-                setFormState((prev) => ({
-                  ...prev,
-                  isoDate: event.target.value,
-                }))
-              }
-            />
-          </div>
-
-          <Select
-            id="activity-form-participation"
-            label="Participation type"
-            fullWidth
-            value={formState.participationType}
-            onChange={(event) =>
-              setFormState((prev) => ({
-                ...prev,
-                participationType: event.target.value,
-              }))
-            }
-          >
-            <option value="attendance">attendance</option>
-            <option value="participation">participation</option>
-            <option value="contribution">contribution</option>
-            <option value="organizing">organizing</option>
-          </Select>
-
-          <div className="activity-modal-field">
-            <Label htmlFor="activity-form-description" size="small">
-              Description
-            </Label>
-            <TextArea
-              id="activity-form-description"
-              rows={3}
-              placeholder="Summarize what you did or learned..."
-              value={formState.description}
-              onChange={(event) =>
-                setFormState((prev) => ({
-                  ...prev,
-                  description: event.target.value,
-                }))
-              }
-            />
-          </div>
-
-          <div className="activity-modal-actions">
-            <Button
-              type="button"
-              variant="outline"
-              size="small"
-              onClick={() => saveActivity("Draft")}
-            >
-              Save as draft
-            </Button>
-
-            <Button type="submit" variant="primary" size="small">
-              {editingActivityId !== null ? "Save & submit" : "Submit activity"}
-            </Button>
-          </div>
-        </form>
-      </Modal>
+        onSaveDraft={() => saveActivity("Draft")}
+        onSubmit={handleFormSubmit}
+      />
     </div>
   );
 }
